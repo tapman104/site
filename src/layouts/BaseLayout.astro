@@ -10,14 +10,14 @@ interface Props {
 }
 
 const {
-  title = 'Mantap — Independent Developer',
+  title = 'tapman.io — Independent Developer',
   description = 'Independent developer. I make Android apps & websites.',
   canonicalPath = Astro.url.pathname,
   ogImage = '/hero.png',
   noindex = false,
 } = Astro.props;
 
-const siteBase = Astro.site ?? new URL('https://site-seo.pages.dev');
+const siteBase = Astro.site ?? new URL('https://tapman104.github.io');
 const canonicalURL = new URL(canonicalPath, siteBase).toString();
 const ogImageURL = new URL(ogImage, siteBase).toString();
 
@@ -28,14 +28,14 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${siteBase.origin}/#website`,
       url: siteBase.origin,
-      name: 'Mantap',
+      name: 'tapman.io',
       description,
       inLanguage: 'en',
     },
     {
       '@type': 'Person',
       '@id': `${siteBase.origin}/#person`,
-      name: 'Mantap',
+      name: 'tapman.io',
       alternateName: 'tapman104',
       jobTitle: 'Independent Developer',
       description,
@@ -72,13 +72,13 @@ const structuredData = {
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mantap" />
+    <meta property="og:site_name" content="tapman.io" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:alt" content="Mantap — Independent Developer" />
+    <meta property="og:image:alt" content="tapman.io — Independent Developer" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

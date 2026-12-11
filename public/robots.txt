@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://site-seo.pages.dev/sitemap-index.xml
+Sitemap: https://tapman104.github.io/sitemap-index.xml

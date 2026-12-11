@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const primaryApkUrl =
+  'https://github.com/tapman104/pcx-player/releases/download/v1.0/app-arm64-v8a-release.apk';
+
+const otherBuilds = [
+  {
+    arch: 'ARMv7 (32-bit)',
+    note: 'Older 32-bit ARM devices',
+    file: 'app-armeabi-v7a-release.apk',
+    url: 'https://github.com/tapman104/pcx-player/releases/download/v1.0/app-armeabi-v7a-release.apk',
+  },
+  {
+    arch: 'x86_64',
+    note: '64-bit x86 devices',
+    file: 'app-x86_64-release.apk',
+    url: 'https://github.com/tapman104/pcx-player/releases/download/v1.0/app-x86_64-release.apk',
+  },
+  {
+    arch: 'x86',
+    note: '32-bit x86 devices',
+    file: 'app-x86-release.apk',
+    url: 'https://github.com/tapman104/pcx-player/releases/download/v1.0/app-x86-release.apk',
+  },
+];
+---
+
+<BaseLayout
+  title="PCX Player — Android Video Player | tapman.io"
+  description="PCX Player is a simple, efficient Android video player powered by MPV. Download v1.0 APK."
+  canonicalPath="/pcx-player/"
+>
+  <header class="project-hero">
+    <nav class="top-nav top-nav--split top-nav--compact" aria-label="Breadcrumb">
+      <a href="/" class="top-nav-link">← tapman.io</a>
+      <a
+        href="https://github.com/tapman104/pcx-player"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="top-nav-link"
+      >
+        GitHub
+      </a>
+    </nav>
+
+    <div class="project-hero-inner">
+      <div class="project-hero-main">
+        <div class="project-hero-copy">
+          <p class="project-eyebrow">Android • Powered by MPV • v1.0</p>
+          <h1 class="project-page-title">PCX Player</h1>
+          <p class="project-page-lead">
+            An Android video player powered by MPV.
+          </p>
+        </div>
+
+        <div class="project-hero-actions">
+          <div class="project-cta-row">
+            <a
+              href={primaryApkUrl}
+              download
+              class="download-btn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+              </svg>
+              Download APK (arm64-v8a)
+            </a>
+
+            <a
+              href="https://github.com/tapman104/pcx-player/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="support-btn support-btn--inline"
+            >
+              All releases
+            </a>
+          </div>
+
+          <p class="project-meta-note">
+            Recommended for modern Android devices · 18.3 MB · GPL-3.0
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <hr class="section-divider" />
+
+  <main>
+    <section class="project-details" aria-label="PCX Player details">
+      <div class="project-details-container">
+        <div class="about-left">
+          <h2 class="about-heading project-section-heading">About</h2>
+          <p class="about-body">
+            Built with Kotlin and powered by MPV. Open source under the GNU General Public License
+            v3.0.
+          </p>
+          <p class="project-roadmap-title">Roadmap</p>
+          <ul class="project-roadmap">
+            <li>Subtitle customization</li>
+            <li>Network support</li>
+          </ul>
+        </div>
+
+        <div class="about-right">
+          <h2 class="about-heading project-section-heading">Other v1.0 builds</h2>
+          <div class="build-list">
+            {
+              otherBuilds.map((build) => (
+                <a href={build.url} download class="build-item">
+                  <div class="build-info">
+                    <span class="build-arch">{build.arch}</span>
+                    <span class="build-note">{build.note}</span>
+                  </div>
+                  <span class="build-action">APK ↓</span>
+                </a>
+              ))
+            }
+          </div>
+
+          <a
+            href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.potato.player%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ftapman104%2Fpcx-player%22%2C%22author%22%3A%22tapman104%22%2C%22name%22%3A%22PCX%20Player%22%7D"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="support-btn"
+          >
+            Track updates with Obtainium
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter compact={true} />
+</BaseLayout>

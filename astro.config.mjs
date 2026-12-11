@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const siteUrl = process.env.SITE_URL || process.env.CF_PAGES_URL || 'https://site-seo.pages.dev';
+const siteUrl = process.env.SITE_URL || 'https://tapman104.github.io';
 
 // https://astro.build/config
 export default defineConfig({
