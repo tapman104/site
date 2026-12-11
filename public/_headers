@@ -3,8 +3,11 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-/assets/*
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/hero.png
+  Cache-Control: public, max-age=604800
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
